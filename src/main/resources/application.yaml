@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: mes
+  profiles:
+    active: local
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=practice_mes;encrypt=true;trustServerCertificate=true
+    username: mes_app
+  sql:
+    init:
+      mode: never
