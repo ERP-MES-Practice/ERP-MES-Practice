@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>작업지시</title>
+</head>
+<body>
+<h1>작업지시</h1>
+
+<p th:if="${errorMessage}" th:text="${errorMessage}" style="color: #b00020;"></p>
+
+<form th:action="@{/work-orders}" method="post">
+    <label>제품 코드 <input type="text" name="productCode" required></label>
+    <label>계획 수량 <input type="number" name="planQty" step="0.01" min="0" required></label>
+    <button type="submit">등록</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>번호</th>
+        <th>제품 코드</th>
+        <th>계획 수량</th>
+        <th>상태</th>
+        <th>등록일시</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="w : ${workOrders}">
+        <td th:text="${w.id}"></td>
+        <td th:text="${w.productCode}"></td>
+        <td th:text="${#numbers.formatDecimal(w.planQty, 1, 'COMMA', 2, 'POINT')}"></td>
+        <td th:text="${w.status}"></td>
+        <td th:text="${#temporals.format(w.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(workOrders)}">
+        <td colspan="5">등록된 작업지시가 없습니다.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
