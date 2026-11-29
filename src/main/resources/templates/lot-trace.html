@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LOT 추적</title>
+</head>
+<body>
+<h1>LOT 추적</h1>
+
+<form th:action="@{/lots/search}" method="get">
+    <label>LOT 번호 <input type="text" name="lotNo" th:value="${lotNo}" required></label>
+    <button type="submit">조회</button>
+</form>
+
+<p th:if="${notFound}" style="color: #b00020;">
+    존재하지 않는 LOT 번호입니다: <span th:text="${lotNo}"></span>
+</p>
+
+<div th:if="${header != null}">
+    <h2>생산 정보</h2>
+    <p>LOT 번호: <span th:text="${header.lotNo}"></span></p>
+    <p>작업지시 번호: <span th:text="${header.workOrderId}"></span></p>
+    <p>제품 코드: <span th:text="${header.productCode}"></span></p>
+    <p>실제 생산 수량: <span th:text="${#numbers.formatDecimal(header.actualQty, 1, 'COMMA', 2, 'POINT')}"></span></p>
+    <p>생산 일시: <span th:text="${#temporals.format(header.createdAt, 'yyyy-MM-dd HH:mm')}"></span></p>
+
+    <h2>사용 원료</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>코드</th>
+            <th>원료명</th>
+            <th>사용량</th>
+            <th>단위</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${usages}">
+            <td th:text="${u.materialCode}"></td>
+            <td th:text="${u.materialName}"></td>
+            <td th:text="${#numbers.formatDecimal(u.usedQty, 1, 'COMMA', 4, 'POINT')}"></td>
+            <td th:text="${u.unit}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
