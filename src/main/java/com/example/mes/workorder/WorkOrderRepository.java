@@ -45,7 +45,7 @@ public class WorkOrderRepository {
     }
     public List<RequiredMaterial> findRequiredMaterials(int workOrderId) {
         String sql = """
-            SELECT m.code, m.name, m.unit, m.stock_qty,
+            SELECT m.code, m.name, m.unit, m.stock_qty, b.qty_per_unit,
                    b.qty_per_unit * w.plan_qty AS required_qty
             FROM work_order w
             JOIN bom b ON b.product_code = w.product_code
@@ -58,6 +58,7 @@ public class WorkOrderRepository {
                 rs.getString("name"),
                 rs.getString("unit"),
                 rs.getBigDecimal("stock_qty"),
+                rs.getBigDecimal("qty_per_unit"),
                 rs.getBigDecimal("required_qty")
         ), workOrderId);
     }
