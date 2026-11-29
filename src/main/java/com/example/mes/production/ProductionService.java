@@ -24,6 +24,9 @@ public class ProductionService {
         }
 
         List<MaterialUsage> usages = repository.findPlannedUsage(workOrderId, actualQty);
+        if (usages.isEmpty()) {
+            throw new IllegalStateException("BOM이 없는 제품이라 실적을 등록할 수 없습니다. 작업지시 ID: " + workOrderId);
+        }
         for (MaterialUsage usage : usages) {
             if (repository.deductStock(usage.materialId(), usage.usedQty()) == 0) {
                 throw new InsufficientStockException(usage.materialId());
