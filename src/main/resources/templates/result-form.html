@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>생산 실적 등록</title>
+    <style>
+        .shortage { background-color: #fde2e2; }
+    </style>
+</head>
+<body>
+<h1>작업지시 <span th:text="${workOrderId}"></span> 생산 실적 등록</h1>
+<p><a th:href="@{/work-orders}">목록으로</a></p>
+
+<p th:if="${errorMessage}" th:text="${errorMessage}" style="color: #b00020;"></p>
+
+<form th:action="@{/work-orders/{id}/results(id=${workOrderId})}" method="post">
+    <label>실제 생산 수량 <input type="number" name="actualQty" step="0.01" min="0.01" required></label>
+    <button type="submit">실적 등록</button>
+</form>
+
+<h2>예상 사용량 (실제 수량 기준)</h2>
+<table>
+    <thead>
+    <tr>
+        <th>코드</th>
+        <th>원료명</th>
+        <th>예상 사용량</th>
+        <th>재고</th>
+        <th>단위</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${materials}"
+        th:attr="data-per-unit=${m.qtyPerUnit},data-stock=${m.stockQty}">
+        <td th:text="${m.materialCode}"></td>
+        <td th:text="${m.materialName}"></td>
+        <td class="required">0.00</td>
+        <td th:text="${#numbers.formatDecimal(m.stockQty, 1, 'COMMA', 2, 'POINT')}"></td>
+        <td th:text="${m.unit}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<script>
+    const input = document.querySelector('input[name="actualQty"]');
+    const rows = document.querySelectorAll('tbody tr[data-per-unit]');
+
+    function format(n) {
+        return n.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function update() {
+        const actual = parseFloat(input.value) || 0;
+        rows.forEach(row => {
+            const perUnit = parseFloat(row.dataset.perUnit);
+            const stock = parseFloat(row.dataset.stock);
+            const required = perUnit * actual;
+            row.querySelector('.required').textContent = format(required);
+            row.classList.toggle('shortage', stock < required);
+        });
+    }
+
+    input.addEventListener('input', update);
+    update();
+</script>
+</body>
+</html>

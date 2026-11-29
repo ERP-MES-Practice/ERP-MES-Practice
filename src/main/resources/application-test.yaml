@@ -1,0 +1,3 @@
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=practice_mes_test;encrypt=true;trustServerCertificate=true

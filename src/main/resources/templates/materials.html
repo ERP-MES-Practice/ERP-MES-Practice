@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>원료 재고 - 생산 관리 미니 MES</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; color: #222; }
+        h1 { font-size: 22px; margin-bottom: 20px; }
+        table { border-collapse: collapse; width: 100%; max-width: 720px; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #f2f2f2; }
+        td.num { text-align: right; }
+        tr.low-stock td { color: #b00020; font-weight: bold; }
+        .legend { margin-top: 12px; font-size: 13px; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>원료 재고</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>코드</th>
+                <th>원료명</th>
+                <th class="num">재고</th>
+                <th>단위</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${materials}" th:classappend="${m.lowStock()} ? 'low-stock' : ''">
+                <td th:text="${m.code()}">M001</td>
+                <td th:text="${m.name()}">이산화티타늄</td>
+                <td class="num" th:text="${#numbers.formatDecimal(m.stockQty(), 1, 'COMMA', 2, 'POINT')}">500.00</td>
+                <td th:text="${m.unit()}">kg</td>
+            </tr>
+            <tr th:if="${materials.isEmpty()}">
+                <td colspan="4">등록된 원료가 없습니다.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="legend">재고가 100 미만인 원료는 빨간색으로 표시됩니다.</p>
+</body>
+</html>
