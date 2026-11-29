@@ -26,6 +26,7 @@ public class ProductionRepository {
                 FROM work_order w
                 JOIN bom b ON b.product_code = w.product_code
                 WHERE w.id = ?
+                ORDER BY b.material_id
                 """;
         return jdbcTemplate.query(sql, (rs, rowNum) -> new MaterialUsage(
                 rs.getInt("material_id"),
