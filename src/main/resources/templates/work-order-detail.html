@@ -9,7 +9,11 @@
 </head>
 <body>
 <h1>작업지시 <span th:text="${workOrderId}"></span> 필요 원료</h1>
-<p><a th:href="@{/work-orders}">목록으로</a></p>
+<p>
+    <a th:href="@{/work-orders}">목록으로</a>
+    |
+    <a th:href="@{/work-orders/{id}/results/new(id=${workOrderId})}">실적 등록</a>
+</p>
 
 <table>
     <thead>

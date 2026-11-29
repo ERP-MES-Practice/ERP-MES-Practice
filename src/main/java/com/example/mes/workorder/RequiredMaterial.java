@@ -7,6 +7,7 @@ public record RequiredMaterial(
         String materialName,
         String unit,
         BigDecimal stockQty,
+        BigDecimal qtyPerUnit,
         BigDecimal requiredQty
 ) {
     public boolean shortage() {
